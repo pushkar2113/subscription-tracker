@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import App from './App';
 import { createRoot } from 'react-dom/client';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 console.log('mocks:', import.meta.env.VITE_ENABLE_MOCKS, 'base:', import.meta.env.VITE_API_BASE_URL);
 
@@ -10,10 +11,14 @@ async function enableMocking() {
   await worker.start({ onUnhandledRequest: 'bypass' });
 }
 
+const queryClient = new QueryClient();
+
 enableMocking().then(() => {
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
-      <App />
+      <QueryClientProvider client={queryClient}>
+        <App />
+      </QueryClientProvider>
     </StrictMode>,
   );
 });
